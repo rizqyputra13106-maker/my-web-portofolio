@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Masuk{% endblock %}
+{% block content %}
+<h1>Masuk Admin</h1>
+<form method="post" class="form">
+  <label>Username
+    <input type="text" name="username" required autofocus>
+  </label>
+  <label>Password
+    <input type="password" name="password" required>
+  </label>
+  <button class="btn">Masuk</button>
+</form>
+{% endblock %}

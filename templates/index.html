@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Portofolio | {{ nama }}{% endblock %}
+
+{% block content %}
+<section class="hero-orbital">
+  <!-- Lingkaran Orbit & Titik Mengorbit -->
+  <div class="ring outer-ring"></div>
+  <div class="ring inner-ring"></div>
+  
+  <div class="orbit-dot dot-1"></div>
+  <div class="orbit-dot dot-2"></div>
+
+  <!-- Judul Utama -->
+  <div class="hero-title">
+    <h1>Portofolio</h1>
+    <p>{{ nama }}</p>
+  </div>
+
+  <!-- Foto Profil di Tengah -->
+  <div class="profile-center">
+    <img src="{{ url_for('static', filename='img/new.svg') }}" alt="{{ nama }}" class="profile-img">
+  </div>
+
+  <!-- Items Mengorbit (Kategori / Skills dari Database) -->
+  <div class="orbital-menu">
+  <div class="orbit-item" style="--a: 90deg">
+    <a class="orbit-badge" href="{{ url_for('halaman_skills') }}">Skill</a>
+  </div>
+  <div class="orbit-item" style="--a: 180deg">
+    <a class="orbit-badge" href="{{ url_for('halaman_proyek') }}">Proyek</a>
+  </div>
+  <div class="orbit-item" style="--a: 270deg">
+    <a class="orbit-badge" href="{{ url_for('halaman_pengalaman') }}">Pengalaman</a>
+  </div>
+  <div class="orbit-item" style="--a: 360deg">
+    <a class="orbit-badge" href="{{ url_for('halaman_pendidikan') }}">Pendidikan</a>
+  </div>
+</div>
+</section>
+
+<section class="about-box">
+  <h2>ABOUT ME</h2>
+  <p class="about-teks">
+    "Mahasiswa Informatika berpengalaman di bidang Public Relations dan administrasi
+    melalui peran di Humas HIMATIKA UNUYO dan Sekretaris Bestlibu (perpustakaan kampus).
+    Terbiasa mengelola komunikasi eksternal, kemitraan, dokumen resmi, dan koordinasi acara
+    dengan memanfaatkan keterampilan interpersonal serta pemahaman teknologi digital."
+  </p>
+
+  <div class="tab-menu" role="tablist">
+    <button class="tab-btn" data-tab="Account" role="tab">Account</button>
+    <button class="tab-btn" data-tab="kontak" role="tab">Kontak</button>
+  </div>
+
+  <div class="tab-isi" id="tab-Account">
+    <ul>
+      <li>Github:<a href="https://github.com/rizqyputra13106-maker" target="_blank">@rizqyputra13106-maker</a></li>
+      <li>linkedin:<a href="www.linkedin.com/in/fathi-rizqy-ramadhan-ibra"target="_blank">@fathi-rizqy-ramadhan</a></li>
+    </ul>
+  </div>
+
+  <div class="tab-isi" id="tab-kontak">
+    <ul>
+      <li>Gmail: <a href="mailto:rizqyputra13106@gmail.com" target="_blank">rizqyputra13106@gmail.com</a></li>
+      <li>Instagram: <a href="https://www.instagram.com/rizqy_rmdh/" target="_blank">@rizqy_rmdh</a></li>
+      <li>WhatsApp: <a href="https://wa.me/0812-2866-6525" target="_blank"> 0812-2866-6525</a></li>
+    </ul>
+  </div>
+
+  <hr class="garis">
+  <p class="hak-cipta">Fathi Rizqy Ramadhan &copy; 2026</p>
+</section>
+
+<script>
+  document.querySelectorAll(".about-box .tab-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".about-box .tab-btn, .about-box .tab-isi")
+        .forEach(function (el) { el.classList.remove("aktif"); });
+      btn.classList.add("aktif");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("aktif");
+    });
+  });
+</script>
+{% block footer %}
+<footer class="site-footer">
+  <!-- footer khusus halaman utama -->
+</footer>
+{% endblock %}
+
+
+{% endblock %}

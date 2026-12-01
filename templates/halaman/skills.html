@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Skill{% endblock %}
+{% block content %}
+<section class="skl-page">
+  <a href="{{ url_for('home') }}" class="kembali skl-back">← Kembali</a>
+
+  <div class="skl-orbit">
+    <!-- Garis orbit -->
+    <div class="skl-ring skl-ring-outer"></div>
+    <div class="skl-ring skl-ring-inner"></div>
+
+    <!-- Titik abu-abu yang ikut berputar di garis orbit -->
+    <div class="skl-dotwrap skl-dotwrap-outer"><span></span></div>
+    <div class="skl-dotwrap skl-dotwrap-inner"><span></span></div>
+
+    <!-- Isi tengah: foto + judul -->
+    <div class="skl-center">
+      <!-- Foto: pakai class yang sama dengan halaman utama -->
+      <div class="profile-center">
+        <img src="{{ url_for('static', filename='img/profile.svg') }}" alt="Foto profil" class="profile-img">
+      </div>
+      <h1>Skill</h1>
+      <p>Keahlian yang aku kuasai dan terus aku asah.</p>
+    </div>
+
+    <!-- Kartu skill yang mengelilingi orbit (otomatis dari database) -->
+    <div class="skl-track">
+      {% for s in data %}
+      <div class="skl-item" style="--a: {{ (loop.index0 * 360 / (data|length)) | round(2) }}deg">
+        <div class="skl-card">
+          {% if 'gambar' in s.keys() and s['gambar'] %}
+            <img src="{{ s['gambar'] }}" alt="{{ s['nama'] }}" class="skl-card-img">
+          {% endif %}
+          <strong>{{ s['nama'] }}</strong>
+          {% if s['level'] %}<small>{{ s['level'] }}</small>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if not data %}
+  <p class="skl-kosong">Belum ada data skill.</p>
+  {% endif %}
+</section>
+{% endblock %}

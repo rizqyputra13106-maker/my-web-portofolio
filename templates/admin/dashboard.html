@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Dasbor Admin{% endblock %}
+{% block content %}
+<section>
+  <h1>Dasbor Admin</h1>
+
+  {% for nama_tabel, cfg in tabel.items() %}
+  <div class="section-block">
+    <div class="bar">
+      <h2>{{ cfg['judul'] }}</h2>
+      <a class="btn kecil" href="{{ url_for('tambah', nama_tabel=nama_tabel) }}">+ Tambah</a>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr class="head">
+            {% for k in cfg['kolom'] %}<th>{{ k['label'] }}</th>{% endfor %}
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for baris in data[nama_tabel] %}
+          <tr>
+            {% for k in cfg['kolom'] %}
+            <td data-label="{{ k['label'] }}">{{ baris[k['nama']] or '-' }}</td>
+            {% endfor %}
+            <td>
+              <div class="aksi">
+                <a class="btn kecil" href="{{ url_for('edit', nama_tabel=nama_tabel, id=baris['id']) }}">Edit</a>
+                <form method="post"
+                      action="{{ url_for('hapus', nama_tabel=nama_tabel, id=baris['id']) }}"
+                      onsubmit="return confirm('Yakin hapus data ini?');">
+                  <button class="btn kecil bahaya">Hapus</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="{{ cfg['kolom']|length + 1 }}">Belum ada data.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ judul }}{% endblock %}
+{% block content %}
+<h1>{{ judul }}</h1>
+<form method="post" class="form">
+  {% for k in kolom %}
+  <label>{{ k.label }}
+    {% if k.tipe == "textarea" and k.maks_poin %}
+      <textarea name="{{ k.nama }}" rows="{{ k.maks_poin }}" maxlength="{{ k.maks }}" data-maks-poin="{{ k.maks_poin }}"
+        placeholder="Satu baris = satu poin (maksimal {{ k.maks_poin }}), contoh:&#10;Menyiapkan kamera dan studio&#10;Mengedit hasil foto customer" {% if k.wajib %}required{% endif %}>{{ isi[k.nama] if isi else '' }}</textarea>
+      <small class="hitung-poin" data-untuk="{{ k.nama }}"></small>
+    {% elif k.tipe == "textarea" %}
+      <textarea name="{{ k.nama }}" rows="4" maxlength="{{ k.maks }}" {% if k.wajib %}required{% endif %}>{{ isi[k.nama] if isi else '' }}</textarea>
+    {% elif k.tipe == "pilihan" %}
+      <select name="{{ k.nama }}">
+        {% for p in k.pilihan %}
+        <option value="{{ p }}" {% if isi and isi[k.nama]|string == p|string %}selected{% endif %}>{{ p }}</option>
+        {% endfor %}
+      </select>
+    {% else %}
+      <input type="{{ 'url' if k.tipe == 'url' else 'text' }}" name="{{ k.nama }}" value="{{ isi[k.nama] if isi else '' }}" maxlength="{{ k.maks }}" {% if k.wajib %}required{% endif %}>
+    {% endif %}
+  </label>
+  {% endfor %}
+  <button class="btn">Simpan</button>
+  <a href="{{ url_for('admin') }}">Batal</a>
+</form>
+
+<script>
+  // Hitung jumlah poin (baris tidak kosong) secara langsung
+  document.querySelectorAll("textarea[data-maks-poin]").forEach(function (ta) {
+    var maks = parseInt(ta.dataset.maksPoin, 10);
+    var info = document.querySelector('.hitung-poin[data-untuk="' + ta.name + '"]');
+    function hitung() {
+      var n = ta.value.split("\n").filter(function (b) { return b.trim() !== ""; }).length;
+      info.textContent = n + " / " + maks + " poin";
+      info.style.color = n > maks ? "#b3261e" : "";
+    }
+    ta.addEventListener("input", hitung);
+    hitung();
+  });
+</script>
+{% endblock %}

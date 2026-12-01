@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="halaman">
+  <a href="{{ url_for('home') }}" class="kembali">← Kembali</a>
+  <h1>Pendidikan</h1>
+
+  {% for d in data %}
+  <article class="item">
+    <h3>{{ d['institusi'] }}</h3>
+    <small>{{ d['periode'] }}</small>
+    <p>{{ d['jurusan'] }}</p>
+  </article>
+  {% else %}
+  <p>Belum ada data pendidikan.</p>
+  {% endfor %}
+</section>
+{% endblock %}

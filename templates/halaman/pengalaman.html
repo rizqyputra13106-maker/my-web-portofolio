@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Pengalaman{% endblock %}
+{% block content %}
+<section class="halaman halaman-lebar">
+  <a href="{{ url_for('home') }}" class="kembali">&larr; Kembali</a>
+  <h1 class="judul-review">Pengalaman</h1>
+
+  {% if data %}
+  {% set rata = (data|map(attribute='rating')|sum) / (data|length) %}
+  <p class="review-ringkas">Nilai rata-rata pengalamanku: <strong>{{ '%.1f'|format(rata) }} / 10</strong></p>
+  {% endif %}
+
+  <div class="review-grid">
+    {% for e in data %}
+    {% set poin = (e['deskripsi'] or '').splitlines() | map('trim') | select | list %}
+    <article class="review-kartu">
+      <div class="review-kepala">
+        <h3 class="review-nama">{{ e['posisi'] }}</h3>
+        <span class="nilai-kecil">{{ e['rating'] or 0 }}/10</span>
+      </div>
+      <p class="review-peran">({{ e['instansi'] }} &middot; {{ e['periode'] }})</p>
+
+      {% if poin %}
+      <ul class="review-poin">
+        {% for p in poin[:5] %}
+        <li>{{ p }}</li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="review-teks">Belum ada deskripsi.</p>
+      {% endif %}
+    </article>
+    {% else %}
+    <p>Belum ada data pengalaman.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
