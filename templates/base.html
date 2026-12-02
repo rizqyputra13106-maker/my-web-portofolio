@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
+  <script src="{{ url_for('static', filename='js/galaxy.js') }}"></script>
+  <script>window.GALAXY_CONFIG = { theme: "mono" };</script>
+  <script>window.GALAXY_CONFIG = { colors: ["#a78bfa", "#f9a8d4", "#7dd3fc", "#6ee7b7"] };</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}Portofolio{% endblock %}</title>

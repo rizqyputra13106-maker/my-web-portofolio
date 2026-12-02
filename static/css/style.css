@@ -499,30 +499,29 @@ th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--li
   .footer-brand { align-items: center; }
   .footer-links { justify-content: center; }
 }
-/* ===== Tema luar angkasa (dipasang oleh space.js) ===== */
-.hero-orbital.space-on,
-.skl-page.space-on { background: #06040f; color: #fff; border-radius: 28px; }
+/* ===== Hero & Skill layar penuh, latar transparan ===== */
+.hero-orbital, .skl-page {
+  background: transparent;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  border-radius: 0;
+}
+.hero-orbital {
+  --r: clamp(150px, 34vh, 340px);
+  height: calc(100vh - 56px);
+  min-height: 560px;
+  margin-top: -24px;
+  margin-bottom: 0;
+}
+.profile-img { max-height: min(62vh, 520px); }
+.skl-page { min-height: calc(100vh - 56px); }
+body { overflow-x: hidden; }
 
-/* Beranda */
-.space-on .hero-title h1 { color: #fff; text-shadow: 0 0 24px rgba(160,140,255,.6); }
-.space-on .hero-title p  { color: #cfd3ff; }
-.space-on .ring          { border-color: rgba(255,255,255,.18); }
-.space-on .orbit-dot     { background: #fff; box-shadow: 0 0 12px 3px rgba(255,255,255,.6); }
-.space-on .orbit-badge   { background: rgba(255,255,255,.08); color: #fff;
-                           border: 1px solid rgba(255,255,255,.3);
-                           backdrop-filter: blur(6px);
-                           box-shadow: 0 0 18px rgba(140,120,255,.35); }
-.space-on .orbit-badge:hover { background: #fff; color: #0b0a24; }
-.space-on .profile-img   { filter: drop-shadow(0 0 24px rgba(150,130,255,.45)); }
+@media (max-width: 700px) {
+  .hero-orbital { --r: 140px; min-height: 480px; }
+  .profile-img { max-height: 230px; }
+}
 
-/* Halaman Skill */
-.space-on .skl-ring          { border-color: rgba(255,255,255,.18); }
-.space-on .skl-dotwrap span  { background: #fff; box-shadow: 0 0 14px 4px rgba(255,255,255,.5); }
-.space-on .skl-center p      { color: #cfd3ff; }
-.space-on .kembali           { color: #cfd3ff; }
-.space-on .kembali:hover     { color: #fff; }
-.space-on .skl-card          { background: rgba(255,255,255,.08); color: #fff;
-                               border: 1px solid rgba(255,255,255,.25);
-                               backdrop-filter: blur(8px);
-                               box-shadow: 0 0 24px rgba(140,120,255,.3); }
-.space-on .skl-card small    { color: #c9ccff; }
+/* mencegah halaman berkedip saat tiba lewat warp */
+html.warp-masuk body { visibility: hidden; }
+.orbit-badge:hover { background: #327cb9; }
