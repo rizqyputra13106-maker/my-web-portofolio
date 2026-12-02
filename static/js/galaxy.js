@@ -89,6 +89,14 @@
     ".hero-orbital,.skl-page{background:transparent!important}" +
     ".hero-orbital{min-height:calc(100vh - 80px)}" +
     ".about-box{background:rgba(255,255,255,.88)!important;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}" +
+    "@media(max-width:700px){" +
+    ".hero-orbital{--r:270px!important;height:620px!important;min-height:0!important;zoom:var(--hz,.55)}" +
+    ".hero-title{top:40px!important}" +
+    ".hero-title h1{font-size:4.2rem!important}" +
+    ".hero-title p{font-size:1.8rem!important}" +
+    ".orbit-badge{padding:12px 28px!important;font-size:1.5rem!important}" +
+    ".hero-orbital .profile-img{max-height:380px!important}" +
+    "}" +
     "nav{background:rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}" +
     // portal pindah halaman
     "#galaxy-portal{position:fixed;inset:0;z-index:99999;pointer-events:none;opacity:0;overflow:hidden;" +
@@ -160,8 +168,9 @@
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
-    U = Math.min(W, H);
-    SMALL = W < 700;
+    U = Math.max(Math.min(W, H), 520);
+    SMALL = false;
+    root.style.setProperty("--hz", Math.min(1, (W - 28) / 660).toFixed(3));
     cv.width = Math.round(W * dpr);
     cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

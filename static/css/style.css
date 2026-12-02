@@ -75,7 +75,7 @@ footer { text-align: center; color: var(--muted); padding: 20px 16px; border-top
 .periode { color: var(--muted); font-size: .9rem; }
 
 /* Tombol */
-.btn { display: inline-block; background: var(--ink); color: #fff; border: 0; padding: 10px 20px; min-height: 42px; border-radius: 99px; text-decoration: none; cursor: pointer; font: inherit; }
+.btn { display: inline-block; background: var(--ink); color: #000000; border: 0; padding: 10px 20px; min-height: 42px; border-radius: 99px; text-decoration: none; cursor: pointer; font: inherit; }
 .btn:hover { opacity: .85; }
 .btn.kecil { padding: 6px 14px; min-height: 36px; font-size: .9rem; }
 .btn.bahaya { background: var(--danger); }
